@@ -248,11 +248,18 @@
   function setActive(){
     let current = sections[0];
     const offset = 120; // account for sticky nav height
-    sections.forEach(sec => {
-      if(sec && sec.getBoundingClientRect().top - offset <= 0){
-        current = sec;
-      }
-    });
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+    if(nearBottom){
+      current = sections[sections.length - 1];
+    } else {
+      sections.forEach(sec => {
+        if(sec && sec.getBoundingClientRect().top - offset <= 0){
+          current = sec;
+        }
+      });
+    }
+
     navLinks.forEach(a => {
       a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
     });
